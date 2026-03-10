@@ -10,9 +10,9 @@ const members = [
         emal: "awak.dounyi@gmail.com",
     },
     {
-        name: "Olayinka Olayemi",
+        name: "Olayinka Daniel",
         role: "Frontend Developer",
-        emal: "olayinka.olayemi@gmail.com",
+        emal: "olayinka.daniel@gmail.com",
     },
     {
         name: "Alfred Ogunkoya",
@@ -22,17 +22,27 @@ const members = [
     {
         name: "John Doe",
         role: "Frontend Engineer",
-        emal: "john.doe@example.com"
+        emal: "john.doe@gmail.com"
     }
 ]
 
-document.getElementById("section").innerHTML = members.map((member) => {
-    return `
+function renderMembers(list) {
+    document.getElementById("section").innerHTML = list.map((member) => `
         <div class="card">
             <div class="avatar">${member.name.charAt(0)}</div>
             <h2>${member.name}</h2>
             <p>${member.role}</p>
             <a href="mailto:${member.emal}">${member.emal}</a>
         </div>
-    `
-}).join("")
+    `).join("")
+}
+
+
+renderMembers(members)
+
+
+document.getElementById("filter").addEventListener("change", (e) => {
+    const filterValue = e.target.value.toLowerCase()
+    const filtered = filterValue ? members.filter(m => m.role.toLowerCase().includes(filterValue)) : members
+    renderMembers(filtered)
+})
